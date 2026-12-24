@@ -3,6 +3,9 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: VoxGuard
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -12,4 +15,4 @@ jobs:
       - run: bash fetch.sh
       - run: gradle testDebugUnitTest assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: voxguard-debug, path: app/build/outputs/apk/debug/*.apk }
+        with: { name: voxguard-debug, path: VoxGuard/app/build/outputs/apk/debug/*.apk }
